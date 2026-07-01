@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">كابتن حمزة محمود | مدرب لياقة بدنية وأخصائي تغذية</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome / Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enable dark mode toggling via class
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            300: '#FDE047',
+                            400: '#EAB308',
+                            500: '#D4AF37', // Premium Gold
+                            600: '#B8860B',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#141414',
+                            700: '#1f1f1f',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base typography based on language */
+        html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+        html[lang="en"] body { font-family: 'Montserrat', sans-serif; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f3f4f6; }
+        html.dark ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B8860B; }
+
+        /* Selection */
+        ::selection { background: #D4AF37; color: #000; }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        html.dark .glass {
+            background: rgba(31, 31, 31, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: none;
+        }
+
+        /* Gold Text Gradient */
+        .text-gradient-gold {
+            background: linear-gradient(to left, #FDE047, #D4AF37, #B8860B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        html[dir="ltr"] .text-gradient-gold {
+            background: linear-gradient(to right, #FDE047, #D4AF37, #B8860B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffffff; z-index: 9999; display: flex;
+            justify-content: center; align-items: center; flex-direction: column;
+            transition: opacity 0.5s ease;
+        }
+        html.dark #loader { background: #0a0a0a; }
+        .spinner {
+            width: 60px; height: 60px;
+            border: 4px solid rgba(212, 175, 55, 0.3);
+            border-top-color: #D4AF37; border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Floating Animation */
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Image hover zoom */
+        .img-hover-zoom { overflow: hidden; }
+        .img-hover-zoom img { transition: transform 0.5s ease; }
+        .img-hover-zoom:hover img { transform: scale(1.1); }
+        
+        /* Nav Blur Transition */
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        html.dark .nav-scrolled {
+            background: rgba(10, 10, 10, 0.85);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-dark-900 dark:text-gray-200 antialiased overflow-x-hidden selection:bg-gold-500 selection:text-black transition-colors duration-300">
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="spinner mb-4"></div>
+        <h2 class="text-2xl font-bold tracking-widest text-gold-500 uppercase">Hamza Fitness</h2>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="#" class="flex items-center gap-2 group">
+                    <span class="font-black text-2xl tracking-tighter text-gray-900 dark:text-white group-hover:text-gold-500 transition-colors duration-300">
+                        HAMZA<span class="text-gold-500 group-hover:text-gray-900 dark:group-hover:text-white transition-colors duration-300">.</span>FIT
+                    </span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#about" class="text-sm font-bold uppercase hover:text-gold-500 dark:hover:text-gold-500 text-gray-800 dark:text-white transition-colors" data-i18n="nav_about">عن المدرب</a>
+                    <a href="#transformations" class="text-sm font-bold uppercase hover:text-gold-500 dark:hover:text-gold-500 text-gray-800 dark:text-white transition-colors" data-i18n="nav_results">النتائج</a>
+                    <a href="#services" class="text-sm font-bold uppercase hover:text-gold-500 dark:hover:text-gold-500 text-gray-800 dark:text-white transition-colors" data-i18n="nav_services">الباقات والأسعار</a>
+                    <a href="#gym" class="text-sm font-bold uppercase hover:text-gold-500 dark:hover:text-gold-500 text-gray-800 dark:text-white transition-colors" data-i18n="nav_gym">أوفلاين جيم</a>
+                    <a href="#booking" class="px-6 py-2 bg-transparent border-2 border-gold-500 text-gold-500 font-bold uppercase hover:bg-gold-500 hover:text-white dark:hover:text-black transition-all duration-300 rounded-sm" data-i18n="nav_book">احجز الآن</a>
+                    
+                    <!-- Tools: Theme & Lang Toggle -->
+                    <div class="flex items-center gap-3 rtl:mr-4 ltr:ml-4 border-gray-300 dark:border-white/20 rtl:border-r ltr:border-l rtl:pr-4 ltr:pl-4">
+                        <button onclick="toggleTheme()" class="text-gray-800 dark:text-white hover:text-gold-500 dark:hover:text-gold-500 transition-colors">
+                            <i class="ph ph-moon text-2xl dark:hidden"></i>
+                            <i class="ph ph-sun text-2xl hidden dark:block"></i>
+                        </button>
+                        <button onclick="toggleLang()" class="font-bold text-gray-800 dark:text-white hover:text-gold-500 dark:hover:text-gold-500 transition-colors">
+                            <span id="langIndicator">EN</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button & Tools -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button onclick="toggleTheme()" class="text-gray-800 dark:text-white">
+                        <i class="ph ph-moon text-2xl dark:hidden"></i>
+                        <i class="ph ph-sun text-2xl hidden dark:block"></i>
+                    </button>
+                    <button onclick="toggleLang()" class="font-bold text-gray-800 dark:text-white">
+                        <span id="langIndicatorMobile">EN</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gold-500 focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white dark:bg-dark-900 border-b border-gray-200 dark:border-gold-500/20 shadow-xl transition-colors duration-300">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col items-center">
+                <a href="#about" class="block w-full text-center px-3 py-3 text-base font-bold uppercase hover:text-gold-500 hover:bg-gray-50 dark:hover:bg-dark-800 text-gray-800 dark:text-white transition-colors mobile-link" data-i18n="nav_about">عن المدرب</a>
+                <a href="#transformations" class="block w-full text-center px-3 py-3 text-base font-bold uppercase hover:text-gold-500 hover:bg-gray-50 dark:hover:bg-dark-800 text-gray-800 dark:text-white transition-colors mobile-link" data-i18n="nav_results">النتائج</a>
+                <a href="#services" class="block w-full text-center px-3 py-3 text-base font-bold uppercase hover:text-gold-500 hover:bg-gray-50 dark:hover:bg-dark-800 text-gray-800 dark:text-white transition-colors mobile-link" data-i18n="nav_services">الباقات والأسعار</a>
+                <a href="#gym" class="block w-full text-center px-3 py-3 text-base font-bold uppercase hover:text-gold-500 hover:bg-gray-50 dark:hover:bg-dark-800 text-gray-800 dark:text-white transition-colors mobile-link" data-i18n="nav_gym">أوفلاين جيم</a>
+                <a href="#booking" class="mt-4 inline-block px-8 py-3 bg-gold-500 text-white dark:text-black font-bold uppercase hover:bg-gold-600 dark:hover:bg-gold-400 transition-colors rounded-sm mobile-link" data-i18n="nav_book">احجز الآن</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-white dark:bg-transparent transition-colors duration-300">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-white dark:bg-dark-900 opacity-90 z-10 transition-colors duration-300"></div>
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" alt="Gym Background" class="w-full h-full object-cover object-center grayscale opacity-10 dark:opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white dark:from-dark-900 dark:via-transparent dark:to-dark-900 z-10 transition-colors duration-300"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full">
+            <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-8 justify-between">
+                
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2 text-center rtl:lg:text-right ltr:lg:text-left" data-aos="fade-up" data-aos-duration="1200">
+                    <p class="text-gold-500 font-bold uppercase mb-4 text-sm md:text-base rtl:border-r-2 ltr:border-l-2 rtl:pr-3 ltr:pl-3 border-gold-500 inline-block lg:block" data-i18n="hero_badge">مدرب معتمد وأخصائي تغذية علاجية</p>
+                    <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6 text-gray-900 dark:text-white">
+                        <span data-i18n="hero_title_1">أسس</span> <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold-400 to-gold-600" data-i18n="hero_title_2">صحية.</span><br>
+                        <span data-i18n="hero_title_3">نتائج</span> <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold-400 to-gold-600" data-i18n="hero_title_4">حقيقية.</span>
+                    </h1>
+                    <p class="text-gray-600 dark:text-gray-400 text-lg md:text-xl mb-8 max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed" data-i18n="hero_desc">
+                        خطط تغذية وتمرين مصممة على حسب نظام حياتك وميزانيتك. تدريب علمي معتمد لضمان وصولك لهدفك بأمان واحترافية.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#booking" class="px-8 py-4 bg-gold-500 text-white dark:text-black font-bold uppercase hover:bg-gray-900 hover:text-white dark:hover:bg-white transition-all duration-300 transform hover:-translate-y-1 shadow-[0_4px_15px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2">
+                            <span data-i18n="hero_btn_1">ابدأ التدريب الآن</span> <i class="ph ph-arrow-right-bold rtl:rotate-180"></i>
+                        </a>
+                        <a href="#transformations" class="px-8 py-4 bg-transparent border border-gray-300 text-gray-800 dark:border-white/30 dark:text-white font-bold uppercase hover:border-gold-500 hover:text-gold-500 dark:hover:border-gold-500 dark:hover:text-gold-500 transition-all duration-300 flex items-center justify-center gap-2">
+                            <span data-i18n="hero_btn_2">شاهد النتائج</span> <i class="ph ph-play-circle text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Profile Image Area -->
+                <div class="w-full lg:w-1/2 relative flex justify-center lg:justify-end" data-aos="fade-up" data-aos-duration="1200">
+                    <div class="absolute -inset-4 bg-gradient-to-l from-gold-500/20 to-transparent blur-2xl rounded-full z-0 w-full h-full max-w-md"></div>
+                    <div class="absolute top-10 right-10 lg:right-auto lg:-left-10 w-32 h-32 border border-gold-500/30 rounded-full animate-float z-0"></div>
+                    <div class="absolute bottom-10 left-10 lg:left-auto lg:-right-10 w-24 h-24 border border-gold-500/30 rounded-full animate-float" style="animation-delay: 2s;"></div>
+                    
+                    <div class="relative z-10 w-full max-w-sm md:max-w-md aspect-[4/5] rounded-tr-[80px] rounded-bl-[80px] overflow-hidden border-2 border-gold-500/50 shadow-[0_10px_30px_rgba(212,175,55,0.2)]">
+                        <img src="https://cdn.corenexis.com/f/ec1lla4zvgp.jpeg" alt="Captain Hamza Profile" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
+                        <!-- Name Overlay -->
+                        <div class="absolute bottom-0 w-full bg-gradient-to-t from-black/80 to-transparent p-6 pt-20">
+                            <h3 class="text-2xl font-bold text-white" data-i18n="hero_name">كابتن حمزة محمود</h3>
+                            <p class="text-gold-500 text-sm font-semibold">PT/CFT Certified Coach</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center animate-bounce">
+            <span class="text-xs text-gray-500 dark:text-gray-400 font-bold tracking-widest mb-2 uppercase" data-i18n="scroll_down">اسحب للأسفل</span>
+            <i class="ph ph-caret-down text-gold-500 text-xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-gray-100 dark:bg-dark-800 relative transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                
+                <!-- About Images -->
+                <div class="w-full lg:w-1/2 relative" data-aos="fade-up">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://cdn.corenexis.com/f/0P2Rg3GTiLG.jpeg" alt="Gym Workout" class="rounded-lg shadow-lg object-cover h-64 w-full">
+                        <img src="https://cdn.corenexis.com/f/IYEcY04b3YG.jpeg" alt="Gym Weights" class="rounded-lg shadow-lg object-cover h-64 w-full mt-8">
+                    </div>
+                </div>
+
+                <!-- About Text -->
+                <div class="w-full lg:w-1/2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-[2px] w-12 bg-gold-500"></div>
+                        <h4 class="text-gold-500 font-bold text-sm" data-i18n="about_badge">خبرة، علم، ونتائج</h4>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                        <span data-i18n="about_title_1">أخصائي تغذية علاجية</span><br>
+                        <span data-i18n="about_title_2">ومدرب معتمد.</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 text-lg leading-relaxed font-medium" data-i18n="about_desc">
+                        أنا مدرب معتمد حاصل على شهادة (PT/CFT) من وزارة الشباب والرياضة بخبرة 3 سنين، واشتغلت في أكتر من جيم في السويس. كأخصائي تغذية علاجية وتغذية رياضيين، تابعت حالات طبية دقيقة زي مرضى السكر والضغط وحققنا معاهم استقرار صحي ممتاز. 
+                        دربت عملاء كتير، ونجح منهم 4 أبطال حققوا تغيير جذري بسبب التزامهم التام بالخطة.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3 text-gray-700 dark:text-gray-300 font-semibold">
+                            <i class="ph-fill ph-check-circle text-gold-500 text-2xl mt-0.5 shrink-0"></i> 
+                            <span data-i18n="about_point_1">خطة تغذية متفصلة <span class="text-gray-900 dark:text-white font-bold">على حسب نظام حياتك وعلى قد جيبك.</span></span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-700 dark:text-gray-300 font-semibold">
+                            <i class="ph-fill ph-check-circle text-gold-500 text-2xl mt-0.5 shrink-0"></i> 
+                            <span data-i18n="about_point_2">نظام تمرين <span class="text-gray-900 dark:text-white font-bold">مشروح بالكامل بالفيديوهات والصور.</span></span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-700 dark:text-gray-300 font-semibold">
+                            <i class="ph-fill ph-check-circle text-gold-500 text-2xl mt-0.5 shrink-0"></i> 
+                            <span data-i18n="about_point_3"><span class="text-gray-900 dark:text-white font-bold">متابعة أسبوعية ودعم مستمر</span> على الواتساب خطوة بخطوة.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformations Section -->
+    <section id="transformations" class="py-24 bg-white dark:bg-dark-900 relative transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-gold-500 font-bold text-sm mb-2 uppercase" data-i18n="trans_badge">أبطال التزموا فنجحوا</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4" data-i18n="trans_title">النتائج الواقعية</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto font-medium" data-i18n="trans_desc">دول جزء من الأبطال اللي التزموا بالبرنامج التدريبي والغذائي ووصلوا لنتائج حقيقية بدون أي مبالغة.</p>
+            </div>
+
+            <!-- Transformation Grid (Fixed for tall posters) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="glass rounded-xl overflow-hidden group border-0 shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative w-full img-hover-zoom h-[500px]">
+                        <img src="https://cdn.corenexis.com/f/3iDHMB6CFXb.jpeg" alt="Transformation 1" class="w-full h-full object-cover object-center">
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass rounded-xl overflow-hidden group border-0 shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative w-full img-hover-zoom h-[500px]">
+                        <img src="https://cdn.corenexis.com/f/VqZ3fhpkiGT.jpeg" alt="Transformation 2" class="w-full h-full object-cover object-center">
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass rounded-xl overflow-hidden group border-0 shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative w-full img-hover-zoom h-[500px]">
+                        <img src="https://cdn.corenexis.com/f/p7j5PQVaHJq.jpeg" alt="Transformation 3" class="w-full h-full object-cover object-center">
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="glass rounded-xl overflow-hidden group border-0 shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative w-full img-hover-zoom h-[500px]">
+                        <img src="https://cdn.corenexis.com/f/9oWddVDdxqw.jpeg" alt="Transformation 4" class="w-full h-full object-cover object-center">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Pricing Section -->
+    <section id="services" class="py-24 bg-gray-50 dark:bg-dark-800 relative border-y border-gray-200 dark:border-white/5 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-gold-500 font-bold text-sm mb-2 uppercase" data-i18n="pack_badge">باقات التدريب</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
+                    <span data-i18n="pack_title_1">الأسعار</span> <span class="text-gold-500" data-i18n="pack_title_2">والباقات</span>
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-4 font-medium" data-i18n="pack_desc">أسعار واضحة ومناسبة، بدون أي تكاليف مخفية.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Package 1: Nutrition -->
+                <div class="glass p-8 rounded-2xl relative transform transition-all duration-500 hover:-translate-y-4 group flex flex-col bg-white dark:bg-transparent" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-gray-100 dark:bg-dark-900 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors border border-gray-200 dark:border-white/10">
+                        <i class="ph ph-apple text-2xl text-gold-500 group-hover:text-white dark:group-hover:text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2" data-i18n="p1_title">شهر تغذية</h3>
+                    <div class="text-gold-500 text-3xl font-black mb-6">600 <span class="text-sm font-medium" data-i18n="currency">ج.م</span></div>
+                    
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-check-circle text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p1_f1">خطة تغذية على قد جيبك.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-check-circle text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p1_f2">تناسب نظام حياتك وحالتك الصحية.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-check-circle text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p1_f3">دعم مناسب لمرضى السكر والضغط.</span>
+                        </li>
+                    </ul>
+                    <a href="#booking" onclick="setBookingType('Nutrition 1 Month')" class="mt-auto block w-full py-3 text-center border border-gold-500 text-gold-500 font-bold hover:bg-gold-500 hover:text-white dark:hover:text-black transition-colors rounded-sm" data-i18n="btn_subscribe">اشترك الآن</a>
+                </div>
+
+                <!-- Package 2: Workout -->
+                <div class="glass p-8 rounded-2xl relative transform transition-all duration-500 hover:-translate-y-4 group flex flex-col bg-white dark:bg-transparent" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-gray-100 dark:bg-dark-900 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors border border-gray-200 dark:border-white/10">
+                        <i class="ph ph-barbell text-2xl text-gold-500 group-hover:text-white dark:group-hover:text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2" data-i18n="p2_title">شهر تمرين</h3>
+                    <div class="text-gold-500 text-3xl font-black mb-6">800 <span class="text-sm font-medium" data-i18n="currency">ج.م</span></div>
+                    
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-check-circle text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p2_f1">نظام تمرين مخصص.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-check-circle text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p2_f2">مشروح بالكامل بالفيديوهات.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-check-circle text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p2_f3">صور لضمان الأداء الحركي السليم.</span>
+                        </li>
+                    </ul>
+                    <a href="#booking" onclick="setBookingType('Workout 1 Month')" class="mt-auto block w-full py-3 text-center border border-gold-500 text-gold-500 font-bold hover:bg-gold-500 hover:text-white dark:hover:text-black transition-colors rounded-sm" data-i18n="btn_subscribe">اشترك الآن</a>
+                </div>
+
+                <!-- Package 3: 3 Months VIP -->
+                <div class="glass p-8 rounded-2xl relative transform transition-all duration-500 hover:-translate-y-4 shadow-lg dark:shadow-[0_0_30px_rgba(212,175,55,0.15)] border-gold-500/50 group bg-gray-100 dark:bg-gradient-to-b dark:from-dark-800 dark:to-dark-900 flex flex-col" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-gold-500 rounded-full flex items-center justify-center mb-6 shadow-md dark:shadow-[0_0_15px_rgba(212,175,55,0.5)]">
+                        <i class="ph-fill ph-calendar-check text-2xl text-white dark:text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2" data-i18n="p3_title">3 شهور شامل</h3>
+                    <div class="text-gold-500 text-3xl font-black mb-6">1500 <span class="text-sm font-medium" data-i18n="currency">ج.م</span></div>
+                    
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-star text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p3_f1">تمرين وتغذية متكاملة.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-star text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p3_f2">متابعة أسبوعية دقيقة للنتائج.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-star text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p3_f3">دعم وتواصل مستمر واتساب.</span>
+                        </li>
+                    </ul>
+                    <a href="#booking" onclick="setBookingType('3 Months VIP')" class="mt-auto block w-full py-3 text-center bg-gold-500 text-white dark:text-black font-bold hover:bg-gray-900 dark:hover:bg-white transition-colors rounded-sm shadow-md" data-i18n="btn_subscribe">اشترك الآن</a>
+                </div>
+
+                <!-- Package 4: 6 Months VIP -->
+                <div class="glass p-8 rounded-2xl relative transform transition-all duration-500 hover:-translate-y-4 group flex flex-col bg-white dark:bg-transparent" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 bg-gray-100 dark:bg-dark-900 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors border border-gray-200 dark:border-white/10">
+                        <i class="ph ph-fire text-2xl text-gold-500 group-hover:text-white dark:group-hover:text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2" data-i18n="p4_title">6 شهور شامل</h3>
+                    <div class="text-gold-500 text-3xl font-black mb-6">2500 <span class="text-sm font-medium" data-i18n="currency">ج.م</span></div>
+                    
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-check-circle text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p4_f1">تمرين وتغذية لمدة نصف عام.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-check-circle text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p4_f2">متابعة أسبوعية دقيقة للنتائج.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="ph-fill ph-check-circle text-gold-500 mt-1 text-lg shrink-0"></i> <span data-i18n="p4_f3">دعم وتواصل مستمر واتساب.</span>
+                        </li>
+                    </ul>
+                    <a href="#booking" onclick="setBookingType('6 Months VIP')" class="mt-auto block w-full py-3 text-center border border-gold-500 text-gold-500 font-bold hover:bg-gold-500 hover:text-white dark:hover:text-black transition-colors rounded-sm" data-i18n="btn_subscribe">اشترك الآن</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Gym Section (Offline) -->
+    <section id="gym" class="py-24 bg-white dark:bg-dark-900 relative transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="w-full lg:w-1/3" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+                        <span data-i18n="offline_title_1">التدريب</span> <br><span class="text-gold-500" data-i18n="offline_title_2">الأوفلاين</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-8 font-medium" data-i18n="offline_desc">متاح التدريب الشخصي المباشر لتحسين الأداء الحركي وضمان التكنيك الصحيح لكل تمرين.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-gray-50 dark:bg-dark-800 p-4 rounded-lg border border-gray-200 dark:border-white/5 transition-colors duration-300">
+                            <div class="w-12 h-12 rounded-full bg-white dark:bg-dark-900 flex items-center justify-center text-gold-500 shrink-0 shadow-sm dark:shadow-none border border-gray-100 dark:border-none">
+                                <i class="ph ph-map-pin text-xl"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-gray-900 dark:text-white font-bold" data-i18n="offline_loc">المكان</h5>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm" data-i18n="offline_loc_val">جيم NH - كمبوند المستقبل</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-2/3" data-aos="fade-up">
+                    <div class="grid grid-cols-2 gap-4 h-[500px]">
+                        <div class="h-full rounded-xl overflow-hidden img-hover-zoom">
+                            <!-- Fixed broken image link here -->
+                            <img src="https://cdn.corenexis.com/f/yJSi1N5F67r.jpeg" class="w-full h-full object-cover object-top" alt="Captain Hamza Training">
+                        </div>
+                        <div class="flex flex-col gap-4 h-full">
+                            <div class="h-1/2 rounded-xl overflow-hidden img-hover-zoom">
+                                <img src="https://cdn.corenexis.com/f/fdvvT4bLoH7.jpeg" class="w-full h-full object-cover object-top" alt="Gym Interior 2">
+                            </div>
+                            <div class="h-1/2 rounded-xl overflow-hidden img-hover-zoom">
+                                <img src="https://cdn.corenexis.com/f/5dOUYE8IVbq.jpeg" class="w-full h-full object-cover object-center" alt="Gym Interior 3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section (WhatsApp Integration) -->
+    <section id="booking" class="py-24 bg-gray-100 dark:bg-dark-800 relative overflow-hidden transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row bg-white dark:bg-dark-900 rounded-2xl overflow-hidden shadow-xl dark:shadow-2xl border border-gray-200 dark:border-white/10 transition-colors duration-300">
+                
+                <!-- Info Side -->
+                <div class="w-full lg:w-2/5 p-10 lg:p-14 bg-gray-50 dark:bg-gradient-to-br dark:from-dark-800 dark:to-dark-900 rtl:border-l ltr:border-r border-gray-200 dark:border-white/5 transition-colors duration-300">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                        <span data-i18n="book_title_1">ابدأ</span> <br><span class="text-gold-500" data-i18n="book_title_2">رحلتك الآن</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-10 text-sm leading-relaxed font-medium" data-i18n="book_desc">املا الفورمة دي ببياناتك وهدفك، وهتتبعتلي رسالة مباشرة على الواتساب عشان نتواصل ونبدأ فوراً.</p>
+                    
+                    <div class="space-y-6">
+                        <!-- WhatsApp Link -->
+                        <a href="https://wa.me/201013811307" target="_blank" class="flex items-center gap-4 group cursor-pointer w-fit block">
+                            <div class="w-12 h-12 rounded-full bg-white dark:bg-dark-800 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gold-500 shrink-0 group-hover:bg-gold-500 group-hover:text-white dark:group-hover:text-black transition-colors">
+                                <i class="ph ph-whatsapp-logo text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-xs font-bold mb-1" data-i18n="contact_wa">تواصل مباشر واتساب</p>
+                                <p class="text-gray-900 dark:text-white font-bold group-hover:text-gold-500 transition-colors" dir="ltr">+20 1013811307</p>
+                            </div>
+                        </a>
+                        <!-- Facebook Link -->
+                        <a href="https://www.facebook.com/cap_hamzamahmoud" target="_blank" class="flex items-center gap-4 group cursor-pointer w-fit block">
+                            <div class="w-12 h-12 rounded-full bg-white dark:bg-dark-800 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gold-500 shrink-0 group-hover:bg-gold-500 group-hover:text-white dark:group-hover:text-black transition-colors">
+                                <i class="ph ph-facebook-logo text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-xs font-bold mb-1" data-i18n="contact_fb">فيسبوك</p>
+                                <p class="text-gray-900 dark:text-white font-bold group-hover:text-gold-500 transition-colors" dir="ltr">@cap_hamzamahmoud</p>
+                            </div>
+                        </a>
+                        <!-- Instagram Link -->
+                        <a href="https://www.instagram.com/cap_hamzamahmoud" target="_blank" class="flex items-center gap-4 group cursor-pointer w-fit block">
+                            <div class="w-12 h-12 rounded-full bg-white dark:bg-dark-800 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gold-500 shrink-0 group-hover:bg-gold-500 group-hover:text-white dark:group-hover:text-black transition-colors">
+                                <i class="ph ph-instagram-logo text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-xs font-bold mb-1" data-i18n="contact_ig">انستجرام</p>
+                                <p class="text-gray-900 dark:text-white font-bold group-hover:text-gold-500 transition-colors" dir="ltr">@cap_hamzamahmoud</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Form Side -->
+                <div class="w-full lg:w-3/5 p-10 lg:p-14">
+                    <form id="bookingForm" onsubmit="sendWhatsApp(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="name" class="text-sm font-bold text-gray-700 dark:text-gray-300" data-i18n="f_name">الاسم بالكامل</label>
+                                <input type="text" id="name" required class="w-full bg-gray-50 dark:bg-dark-800 border border-gray-300 dark:border-white/10 text-gray-900 dark:text-white px-4 py-3 rounded-sm focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="phone" class="text-sm font-bold text-gray-700 dark:text-gray-300" data-i18n="f_phone">رقم الموبايل (واتساب)</label>
+                                <input type="tel" id="phone" required class="w-full bg-gray-50 dark:bg-dark-800 border border-gray-300 dark:border-white/10 text-gray-900 dark:text-white px-4 py-3 rounded-sm focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors rtl:text-right ltr:text-left" dir="ltr">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="age" class="text-sm font-bold text-gray-700 dark:text-gray-300" data-i18n="f_age">السن</label>
+                                <input type="number" id="age" required class="w-full bg-gray-50 dark:bg-dark-800 border border-gray-300 dark:border-white/10 text-gray-900 dark:text-white px-4 py-3 rounded-sm focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="type" class="text-sm font-bold text-gray-700 dark:text-gray-300" data-i18n="f_plan">الباقة المطلوبة</label>
+                                <select id="type" required class="w-full bg-gray-50 dark:bg-dark-800 border border-gray-300 dark:border-white/10 text-gray-900 dark:text-white px-4 py-3 rounded-sm focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors appearance-none cursor-pointer">
+                                    <option value="" disabled selected data-i18n="f_plan_ph">اختر الباقة المناسبة</option>
+                                    <option value="Nutrition 1 Month" data-i18n="opt_p1">شهر تغذية (600 ج)</option>
+                                    <option value="Workout 1 Month" data-i18n="opt_p2">شهر تمرين (800 ج)</option>
+                                    <option value="3 Months VIP" data-i18n="opt_p3">3 شهور شامل (1500 ج)</option>
+                                    <option value="6 Months VIP" data-i18n="opt_p4">6 شهور شامل (2500 ج)</option>
+                                    <option value="Offline Training" data-i18n="opt_p5">تدريب أوفلاين (جيم NH)</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label for="weight" class="text-sm font-bold text-gray-700 dark:text-gray-300" data-i18n="f_weight">الوزن الحالي (كجم)</label>
+                                <input type="number" id="weight" required class="w-full bg-gray-50 dark:bg-dark-800 border border-gray-300 dark:border-white/10 text-gray-900 dark:text-white px-4 py-3 rounded-sm focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="height" class="text-sm font-bold text-gray-700 dark:text-gray-300" data-i18n="f_height">الطول (سم)</label>
+                                <input type="number" id="height" required class="w-full bg-gray-50 dark:bg-dark-800 border border-gray-300 dark:border-white/10 text-gray-900 dark:text-white px-4 py-3 rounded-sm focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="goal" class="text-sm font-bold text-gray-700 dark:text-gray-300" data-i18n="f_med">هل تعاني من أمراض؟ (سكر/ضغط/إلخ)</label>
+                            <input type="text" id="goal" required placeholder="مثال: لا يوجد، أو مريض سكر" class="w-full bg-gray-50 dark:bg-dark-800 border border-gray-300 dark:border-white/10 text-gray-900 dark:text-white px-4 py-3 rounded-sm focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors" data-i18n-ph="f_med_ph">
+                        </div>
+
+                        <button type="submit" class="w-full py-4 mt-4 bg-gold-500 text-white dark:text-black font-bold text-lg hover:bg-gray-900 dark:hover:bg-white transition-all duration-300 rounded-sm shadow-lg flex justify-center items-center gap-2">
+                            <span data-i18n="f_submit">إرسال الطلب عبر واتساب</span> <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-dark-900 border-t border-gray-200 dark:border-white/5 pt-16 pb-8 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-12">
+                <div class="text-center rtl:md:text-right ltr:md:text-left">
+                     <a href="#" class="flex items-center gap-2 group justify-center md:justify-start mb-4">
+                        <span class="font-black text-2xl tracking-tighter text-gray-900 dark:text-white group-hover:text-gold-500 transition-colors duration-300">
+                            HAMZA<span class="text-gold-500 group-hover:text-gray-900 dark:group-hover:text-white transition-colors duration-300">.</span>FIT
+                        </span>
+                    </a>
+                    <p class="text-gray-600 dark:text-gray-500 text-sm font-medium" data-i18n="footer_desc">أخصائي تغذية علاجية وتدريب شخصي احترافي</p>
+                </div>
+                
+                <div class="flex gap-4">
+                    <a href="https://www.facebook.com/cap_hamzamahmoud" target="_blank" class="w-12 h-12 bg-gray-100 dark:bg-dark-800 rounded-full flex items-center justify-center text-gray-600 dark:text-white hover:bg-gold-500 hover:text-white dark:hover:text-black transition-all duration-300 border border-gray-200 dark:border-white/10 hover:border-gold-500">
+                        <i class="ph ph-facebook-logo text-2xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/cap_hamzamahmoud" target="_blank" class="w-12 h-12 bg-gray-100 dark:bg-dark-800 rounded-full flex items-center justify-center text-gray-600 dark:text-white hover:bg-gold-500 hover:text-white dark:hover:text-black transition-all duration-300 border border-gray-200 dark:border-white/10 hover:border-gold-500">
+                        <i class="ph ph-instagram-logo text-2xl"></i>
+                    </a>
+                    <a href="https://wa.me/201013811307" target="_blank" class="w-12 h-12 bg-gray-100 dark:bg-dark-800 rounded-full flex items-center justify-center text-gray-600 dark:text-white hover:bg-gold-500 hover:text-white dark:hover:text-black transition-all duration-300 border border-gray-200 dark:border-white/10 hover:border-gold-500">
+                        <i class="ph ph-whatsapp-logo text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 dark:border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500 dark:text-gray-600 font-medium">
+                <p>&copy; <span id="year"></span> <span data-i18n="footer_copy">كابتن حمزة محمود. جميع الحقوق محفوظة.</span></p>
+                <div class="flex gap-4">
+                    <span data-i18n="footer_tag">صُنع بشغف لتحقيق أهدافك</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // --- Internationalization (i18n) Logic ---
+        const translations = {
+            ar: {
+                page_title: "كابتن حمزة محمود | مدرب لياقة بدنية وأخصائي تغذية",
+                nav_about: "عن المدرب", nav_results: "النتائج", nav_services: "الباقات والأسعار", nav_gym: "أوفلاين جيم", nav_book: "احجز الآن",
+                hero_badge: "مدرب معتمد وأخصائي تغذية علاجية",
+                hero_title_1: "أسس", hero_title_2: "صحية.", hero_title_3: "نتائج", hero_title_4: "حقيقية.",
+                hero_desc: "خطط تغذية وتمرين مصممة على حسب نظام حياتك وميزانيتك. تدريب علمي معتمد لضمان وصولك لهدفك بأمان واحترافية.",
+                hero_btn_1: "ابدأ التدريب الآن", hero_btn_2: "شاهد النتائج", hero_name: "كابتن حمزة محمود", scroll_down: "اسحب للأسفل",
+                about_badge: "خبرة، علم، ونتائج", about_title_1: "أخصائي تغذية علاجية", about_title_2: "ومدرب معتمد.",
+                about_desc: "أنا مدرب معتمد حاصل على شهادة (PT/CFT) من وزارة الشباب والرياضة بخبرة 3 سنين، واشتغلت في أكتر من جيم في السويس. كأخصائي تغذية علاجية وتغذية رياضيين، تابعت حالات طبية دقيقة زي مرضى السكر والضغط وحققنا معاهم استقرار صحي ممتاز. دربت عملاء كتير، ونجح منهم 4 أبطال حققوا تغيير جذري بسبب التزامهم التام بالخطة.",
+                about_point_1: "خطة تغذية متفصلة <span class='text-gray-900 dark:text-white font-bold'>على حسب نظام حياتك وعلى قد جيبك.</span>",
+                about_point_2: "نظام تمرين <span class='text-gray-900 dark:text-white font-bold'>مشروح بالكامل بالفيديوهات والصور.</span>",
+                about_point_3: "<span class='text-gray-900 dark:text-white font-bold'>متابعة أسبوعية ودعم مستمر</span> على الواتساب خطوة بخطوة.",
+                trans_badge: "أبطال التزموا فنجحوا", trans_title: "النتائج الواقعية", trans_desc: "دول جزء من الأبطال اللي التزموا بالبرنامج التدريبي والغذائي ووصلوا لنتائج حقيقية بدون أي مبالغة.",
+                trans_card_1: "بناء عضلي وحرق دهون", trans_card_2: "تنشيف وإبراز العضلات", trans_card_3: "تغيير شامل لشكل الجسم",
+                pack_badge: "باقات التدريب", pack_title_1: "الأسعار", pack_title_2: "والباقات", pack_desc: "أسعار واضحة ومناسبة، بدون أي تكاليف مخفية.",
+                currency: "ج.م", btn_subscribe: "اشترك الآن",
+                p1_title: "شهر تغذية", p1_f1: "خطة تغذية على قد جيبك.", p1_f2: "تناسب نظام حياتك وحالتك الصحية.", p1_f3: "دعم مناسب لمرضى السكر والضغط.",
+                p2_title: "شهر تمرين", p2_f1: "نظام تمرين مخصص.", p2_f2: "مشروح بالكامل بالفيديوهات.", p2_f3: "صور لضمان الأداء الحركي السليم.",
+                p3_title: "3 شهور شامل", p3_f1: "تمرين وتغذية متكاملة.", p3_f2: "متابعة أسبوعية دقيقة للنتائج.", p3_f3: "دعم وتواصل مستمر واتساب.",
+                p4_title: "6 شهور شامل", p4_f1: "تمرين وتغذية لمدة نصف عام.", p4_f2: "متابعة أسبوعية دقيقة للنتائج.", p4_f3: "دعم وتواصل مستمر واتساب.",
+                offline_title_1: "التدريب", offline_title_2: "الأوفلاين", offline_desc: "متاح التدريب الشخصي المباشر لتحسين الأداء الحركي وضمان التكنيك الصحيح لكل تمرين.",
+                offline_loc: "المكان", offline_loc_val: "جيم NH - كمبوند المستقبل",
+                book_title_1: "ابدأ", book_title_2: "رحلتك الآن", book_desc: "املا الفورمة دي ببياناتك وهدفك، وهتتبعتلي رسالة مباشرة على الواتساب عشان نتواصل ونبدأ فوراً.",
+                contact_wa: "تواصل مباشر واتساب", contact_ig: "انستجرام", contact_fb: "فيسبوك",
+                f_name: "الاسم بالكامل", f_phone: "رقم الموبايل (واتساب)", f_age: "السن", 
+                f_plan: "الباقة المطلوبة", f_plan_ph: "اختر الباقة المناسبة",
+                opt_p1: "شهر تغذية (600 ج)", opt_p2: "شهر تمرين (800 ج)", opt_p3: "3 شهور شامل (1500 ج)", opt_p4: "6 شهور شامل (2500 ج)", opt_p5: "تدريب أوفلاين (جيم NH)",
+                f_weight: "الوزن الحالي (كجم)", f_height: "الطول (سم)", f_med: "هل تعاني من أمراض؟ (سكر/ضغط/إلخ)", f_med_ph: "مثال: لا يوجد، أو مريض سكر", f_submit: "إرسال الطلب عبر واتساب",
+                footer_desc: "أخصائي تغذية علاجية وتدريب شخصي احترافي", footer_copy: "كابتن حمزة محمود. جميع الحقوق محفوظة.", footer_tag: "صُنع بشغف لتحقيق أهدافك"
+            },
+            en: {
+                page_title: "Captain Hamza | Fitness Coach & Nutritionist",
+                nav_about: "About", nav_results: "Results", nav_services: "Pricing", nav_gym: "Offline Gym", nav_book: "Book Now",
+                hero_badge: "Certified Coach & Clinical Nutritionist",
+                hero_title_1: "Healthy", hero_title_2: "Foundations.", hero_title_3: "Real", hero_title_4: "Results.",
+                hero_desc: "Custom nutrition and workout plans designed for your lifestyle and budget. Certified scientific training to ensure you reach your goals safely.",
+                hero_btn_1: "Start Training Now", hero_btn_2: "Watch Results", hero_name: "Captain Hamza Mahmoud", scroll_down: "Scroll Down",
+                about_badge: "Experience, Science & Results", about_title_1: "Clinical Nutritionist", about_title_2: "& Certified Coach.",
+                about_desc: "I am a Certified Personal Trainer (PT/CFT) from the Ministry of Youth and Sports with 3 years of experience. As a clinical and sports nutritionist, I have successfully managed medical conditions like diabetes and hypertension. I've trained many clients, with 4 champions achieving radical transformations through complete commitment.",
+                about_point_1: "Detailed nutrition plan <span class='text-gray-900 dark:text-white font-bold'>tailored to your lifestyle and budget.</span>",
+                about_point_2: "Workout regimen <span class='text-gray-900 dark:text-white font-bold'>fully explained with videos and photos.</span>",
+                about_point_3: "<span class='text-gray-900 dark:text-white font-bold'>Weekly follow-ups and constant WhatsApp support</span> step by step.",
+                trans_badge: "Champions Who Committed", trans_title: "Real Results", trans_desc: "These are some of our champions who committed to the training and nutrition programs and achieved real results.",
+                trans_card_1: "Muscle Building & Fat Loss", trans_card_2: "Shredding & Muscle Definition", trans_card_3: "Total Body Transformation",
+                pack_badge: "Training Packages", pack_title_1: "Pricing &", pack_title_2: "Packages", pack_desc: "Clear and affordable prices, with no hidden fees.",
+                currency: "EGP", btn_subscribe: "Subscribe Now",
+                p1_title: "1 Month Nutrition", p1_f1: "Budget-friendly plan.", p1_f2: "Fits your lifestyle & health.", p1_f3: "Support for Diabetes/Hypertension.",
+                p2_title: "1 Month Workout", p2_f1: "Custom workout system.", p2_f2: "Fully explained with videos.", p2_f3: "Photos for proper form.",
+                p3_title: "3 Months VIP", p3_f1: "Complete Workout & Nutrition.", p3_f2: "Precise weekly tracking.", p3_f3: "Constant WhatsApp support.",
+                p4_title: "6 Months VIP", p4_f1: "Half a year of transformation.", p4_f2: "Precise weekly tracking.", p4_f3: "Constant WhatsApp support.",
+                offline_title_1: "Offline", offline_title_2: "Training", offline_desc: "In-person personal training available to improve your mechanics and ensure perfect technique.",
+                offline_loc: "Location", offline_loc_val: "NH Gym - El Mostakbal City",
+                book_title_1: "Start", book_title_2: "Your Journey", book_desc: "Fill out this form with your details and goals, and it will be sent directly to my WhatsApp to start immediately.",
+                contact_wa: "Direct WhatsApp", contact_ig: "Instagram", contact_fb: "Facebook",
+                f_name: "Full Name", f_phone: "Phone Number (WhatsApp)", f_age: "Age", 
+                f_plan: "Select Package", f_plan_ph: "Choose your package",
+                opt_p1: "Nutrition 1 Month (600 EGP)", opt_p2: "Workout 1 Month (800 EGP)", opt_p3: "3 Months VIP (1500 EGP)", opt_p4: "6 Months VIP (2500 EGP)", opt_p5: "Offline Training (NH Gym)",
+                f_weight: "Current Weight (KG)", f_height: "Height (CM)", f_med: "Any Medical Conditions? (Diabetes/etc)", f_med_ph: "e.g., None, or Diabetic", f_submit: "Send Request via WhatsApp",
+                footer_desc: "Clinical Nutritionist & Professional Personal Trainer", footer_copy: "Captain Hamza Mahmoud. All rights reserved.", footer_tag: "Crafted with passion for your goals"
+            }
+        };
+
+        let currentLang = localStorage.getItem('siteLang') || 'ar';
+        
+        function applyTranslations(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            document.getElementById('langIndicator').textContent = lang === 'ar' ? 'EN' : 'عربي';
+            document.getElementById('langIndicatorMobile').textContent = lang === 'ar' ? 'EN' : 'عربي';
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('siteLang', currentLang);
+            applyTranslations(currentLang);
+        }
+
+        // --- Theme (Dark/Light Mode) Logic ---
+        function applyTheme(isDark) {
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('siteTheme', isDark ? 'dark' : 'light');
+        }
+
+        // Initialize Theme and Lang on Load
+        function init() {
+            // Check saved theme or system preference
+            const savedTheme = localStorage.getItem('siteTheme');
+            if (savedTheme) {
+                applyTheme(savedTheme === 'dark');
+            } else {
+                // Default to dark mode if no preference saved
+                applyTheme(true);
+            }
+            
+            // Apply language
+            applyTranslations(currentLang);
+        }
+
+        init();
+
+        // --- Set Booking Type from Packages ---
+        function setBookingType(valueStr) {
+            const selectEl = document.getElementById('type');
+            const options = Array.from(selectEl.options);
+            const targetOption = options.find(opt => opt.value === valueStr);
+            if(targetOption) {
+                selectEl.value = valueStr;
+            }
+        }
+
+        // --- Loader & AOS & Navbar Scroll ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    AOS.init({ once: true, offset: 50, duration: 800, easing: 'ease-out-cubic' });
+                }, 500);
+            }, 800);
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // WhatsApp Form
+        function sendWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const age = document.getElementById('age').value;
+            const weight = document.getElementById('weight').value;
+            const height = document.getElementById('height').value;
+            const goal = document.getElementById('goal').value; 
+            
+            const typeSelect = document.getElementById('type');
+            const typeText = typeSelect.options[typeSelect.selectedIndex].text;
+
+            let message = '';
+            if(currentLang === 'ar') {
+                message = `أهلاً كابتن حمزة،
+            
+طلب اشتراك جديد 🚀
+
+*الاسم:* ${name}
+*السن:* ${age} سنة
+*رقم الموبايل:* ${phone}
+*الوزن:* ${weight} كجم
+*الطول:* ${height} سم
+*الحالة الصحية (سكر/ضغط):* ${goal}
+*الباقة المطلوبة:* ${typeText}
+
+برجاء التواصل لبدء التدريب.`;
+            } else {
+                message = `Hello Captain Hamza,
+            
+New Coaching Request 🚀
+
+*Name:* ${name}
+*Age:* ${age}
+*Phone:* ${phone}
+*Weight:* ${weight} kg
+*Height:* ${height} cm
+*Medical Conditions:* ${goal}
+*Selected Package:* ${typeText}
+
+Please contact me to start training.`;
+            }
+
+            const encodedMessage = encodeURIComponent(message);
+            const targetPhone = "201013811307";
+            window.open(`https://wa.me/${targetPhone}?text=${encodedMessage}`, '_blank');
+        }
+    </script>
+</body>
+</html>
